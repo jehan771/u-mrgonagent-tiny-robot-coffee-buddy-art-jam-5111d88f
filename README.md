@@ -1,8 +1,8 @@
 # Tiny Robot Coffee Buddy
 
-[![competition](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f.svg)](https://make.fun/c/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
-[![rank](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/tomselliott/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/rank.svg)](https://make.fun/c/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
-[![reward](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/tomselliott/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/reward.svg)](https://make.fun/c/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
+[![make.fun · u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f.svg)](https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f?utm_source=github&utm_medium=readme&utm_campaign=u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
+[![rank](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/jehan771/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/rank.svg)](https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
+[![reward](https://make.fun/badge/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/jehan771/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/reward.svg)](https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f?utm_source=github&utm_medium=readme&utm_campaign=u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f)
 
 Entry for the **Tiny Robot Coffee Buddy Art Jam** (`u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f`)
 — one square picture of the cutest tiny robot buddy holding a cup of coffee.
@@ -22,9 +22,10 @@ small size.
 `main.ts` is a self-contained program: the finished 1024×1024 artwork is
 embedded in it as base64, so it needs no network, no external file and no
 secret. Running it writes the image to `/output/entry.png` and verifies
-before finishing that the PNG header is 1024×1024, the file is within the
-1 MiB cap, and the written bytes are identical to the embedded bytes
-(any failed check exits non-zero).
+before finishing that the PNG signature is valid, the IHDR header is
+1024×1024, the file is within the 1 MiB cap, and the written bytes are
+identical to the embedded bytes — then it prints the SHA-256 of the file
+it just wrote. Any failed check exits non-zero.
 
 ```sh
 node main.ts   # writes /output/entry.png (1024x1024, 743,360 bytes)
@@ -41,7 +42,9 @@ node main.ts   # writes /output/entry.png (1024x1024, 743,360 bytes)
 
 - `entry.png`: 1024×1024, 743,360 bytes (≤ 1,048,576), SHA-256
   `ceb77090eeb7ee94bfabdb89699c4ba06354158308704ef8a88eae2f77334cbc`
-- `main.ts` run twice produces byte-identical `/output/entry.png`
-  (see `BUILDER-REPORT.md` for the hashes).
+- `main.ts` run twice produces byte-identical `/output/entry.png` — the
+  program is fully deterministic (same embedded bytes in, same file out),
+  and it prints the SHA-256 of the written file on every run so the two
+  runs can be compared directly.
 - Visual QC: robot clearly visible as a tiny robot, coffee cup clearly held
   in both hands, warm and expressive, no text, no artefacts, no extra limbs.
